@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pollution Monitor - Smart City Waste Collection</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="pollution-dashboard">
+        <h2>🌍 Fleet Pollution Monitoring Dashboard</h2>
+        
+        <div class="metrics-container">
+            <div class="metric-card pollution-score">
+                <h3>Fleet Emissions Score</h3>
+                <p class="score" id="emissions-score">0</p>
+                <p class="grade" id="emissions-grade">N/A</p>
+            </div>
+            
+            <div class="metric-card compliant">
+                <h3>Compliant Vehicles</h3>
+                <p class="count" id="compliant-count">0</p>
+                <p class="percentage" id="compliant-percent">0%</p>
+            </div>
+            
+            <div class="metric-card non-compliant">
+                <h3>Non-Compliant Vehicles</h3>
+                <p class="count" id="non-compliant-count">0</p>
+                <p class="percentage" id="non-compliant-percent">0%</p>
+            </div>
+            
+            <div class="metric-card avg-pollution">
+                <h3>Average Pollution Level</h3>
+                <p class="value" id="avg-pollution">0 μg/m³</p>
+                <p class="threshold">Threshold: 150 μg/m³</p>
+            </div>
+        </div>
+        
+        <div class="charts-container">
+            <div class="chart-wrapper">
+                <canvas id="pollutionDistributionChart"></canvas>
+            </div>
+            
+            <div class="chart-wrapper">
+                <canvas id="vehicleComplianceChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="recommendations-container">
+            <h3>📋 Recommendations</h3>
+            <div id="recommendations-list"></div>
+        </div>
+        
+        <div class="high-emission-vehicles">
+            <h3>⚠️ High-Emission Vehicles</h3>
+            <table id="high-emission-table">
+                <thead>
+                    <tr>
+                        <th>Vehicle ID</th>
+                        <th>Type</th>
+                        <th>Pollution Level</th>
+                        <th>Action Required</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script src="js/pollution_dashboard.js"></script>
+</body>
+</html>
