@@ -11,22 +11,26 @@ echo.
 REM Navigate to project directory
 cd /d "%~dp0"
 
-REM Check if venv exists
-if not exist "venv" (
-    echo Creating virtual environment...
-    python -m venv venv
+REM Resolve environment folder (.venv preferred, fallback to venv)
+set "ENV_DIR=.venv"
+if not exist "%ENV_DIR%\Scripts\python.exe" (
+    set "ENV_DIR=venv"
+)
+
+REM Create virtual environment if missing
+if not exist "%ENV_DIR%\Scripts\python.exe" (
+    echo Creating virtual environment at %ENV_DIR% ...
+    python -m venv %ENV_DIR%
     echo.
 )
 
-REM Activate virtual environment
-echo Activating virtual environment...
-call venv\Scripts\activate.bat
+set "PYTHON_EXE=%ENV_DIR%\Scripts\python.exe"
 
 REM Install/Update dependencies
 echo.
 echo Installing dependencies...
-pip install --upgrade pip > nul 2>&1
-pip install -r requirements.txt > nul 2>&1
+"%PYTHON_EXE%" -m pip install --upgrade pip > nul 2>&1
+"%PYTHON_EXE%" -m pip install -r requirements.txt > nul 2>&1
 
 REM Start Flask app
 echo.
@@ -40,6 +44,6 @@ echo.
 echo ======================================================================
 echo.
 
-python run.py
+"%PYTHON_EXE%" run.py
 
 pause

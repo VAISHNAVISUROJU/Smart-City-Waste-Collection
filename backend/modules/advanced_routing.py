@@ -84,5 +84,28 @@ class AdvancedRoutingSolver:
         return distance
     
     def _distance(self, point1, point2):
-        """Calculate Euclidean distance"""
-        return np.sqrt((point1[0]-point2[0])**2 + (point1[1]-point2[1])**2)
+        """Calculate the great-circle distance between two geographic points.
+
+        Both points are given as (latitude, longitude) in degrees, and the
+        distance is computed using the Haversine formula and returned in
+        kilometers.
+        """
+        # Radius of the Earth in kilometers
+        R = 6371.0
+
+        lat1, lon1 = point1
+        lat2, lon2 = point2
+
+        # Convert degrees to radians
+        lat1_rad = np.radians(lat1)
+        lon1_rad = np.radians(lon1)
+        lat2_rad = np.radians(lat2)
+        lon2_rad = np.radians(lon2)
+
+        dlat = lat2_rad - lat1_rad
+        dlon = lon2_rad - lon1_rad
+
+        a = np.sin(dlat / 2.0) ** 2 + np.cos(lat1_rad) * np.cos(lat2_rad) * np.sin(dlon / 2.0) ** 2
+        c = 2.0 * np.arctan2(np.sqrt(a), np.sqrt(1.0 - a))
+
+        return R * c

@@ -43,10 +43,10 @@ class GHMCConfig:
     
     # Zone mapping (Hyderabad GHMC Zones)
     ZONE_MAPPING = {
-        'zone_1': 'Charminar',
-        'zone_2': 'Khairatabad',
-        'zone_3': 'Kukatpally',
-        'zone_4': 'Serilingampally',
-        'zone_5': 'LB Nagar',
-        'zone_6': 'Secunderabad'
+        'ZONE_1': 'Charminar',
+        'ZONE_2': 'Khairatabad',
+        'ZONE_3': 'Kukatpally',
+        'ZONE_4': 'Serilingampally',
+        'ZONE_5': 'LB Nagar',
+        'ZONE_6': 'Secunderabad'
     }

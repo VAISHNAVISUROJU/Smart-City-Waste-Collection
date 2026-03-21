@@ -58,7 +58,7 @@ class TestAPIWorkflow(unittest.TestCase):
         ghmc_payload = ghmc_response.get_json()
 
         self.assertEqual(ghmc_payload['status'], 'success')
-        self.assertEqual(ghmc_payload['data_source'], 'ghmc_simulated')
+        self.assertIn(ghmc_payload['data_source'], ['ghmc_public_dataset', 'ghmc_simulated_fallback'])
         self.assertGreater(len(ghmc_payload.get('bins', [])), 0)
         self.assertGreater(len(ghmc_payload.get('vehicles', [])), 0)
         self.assertGreater(len(ghmc_payload.get('workers', [])), 0)

@@ -19,27 +19,31 @@ echo.
 
 REM Check if venv exists
 echo Checking virtual environment...
-if not exist "venv" (
-    echo Creating venv...
-    python -m venv venv
+set "ENV_DIR=.venv"
+if not exist "%ENV_DIR%\Scripts\python.exe" (
+    set "ENV_DIR=venv"
 )
+if not exist "%ENV_DIR%\Scripts\python.exe" (
+    echo Creating %ENV_DIR%...
+    python -m venv %ENV_DIR%
+)
+set "PYTHON_EXE=%ENV_DIR%\Scripts\python.exe"
 echo OK - Virtual environment exists
 echo.
 
 REM Check Flask
 echo Checking Flask installation...
-call venv\Scripts\activate.bat
-pip show flask > nul 2>&1
+"%PYTHON_EXE%" -m pip show flask > nul 2>&1
 if errorlevel 1 (
     echo Installing Flask...
-    pip install Flask
+    "%PYTHON_EXE%" -m pip install Flask
 )
 echo OK - Flask installed
 echo.
 
 REM Check other dependencies
 echo Checking other dependencies...
-pip install -r requirements.txt > nul 2>&1
+"%PYTHON_EXE%" -m pip install -r requirements.txt > nul 2>&1
 echo OK - Dependencies installed
 echo.
 
@@ -50,6 +54,6 @@ echo Starting application...
 echo ======================================================================
 echo.
 
-python run.py
+"%PYTHON_EXE%" run.py
 
 pause

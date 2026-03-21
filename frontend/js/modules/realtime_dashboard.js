@@ -123,7 +123,15 @@ class RealtimeDashboard {
 }
 
 // Initialize
+const defaultServerUrl =
+    (typeof window !== 'undefined' &&
+        window.REALTIME_DASHBOARD_SERVER_URL &&
+        typeof window.REALTIME_DASHBOARD_SERVER_URL === 'string' &&
+        window.REALTIME_DASHBOARD_SERVER_URL.trim() !== '')
+        ? window.REALTIME_DASHBOARD_SERVER_URL
+        : 'http://localhost:5000';
+
 const dashboard = new RealtimeDashboard({
-    serverUrl: 'http://localhost:5000'
+    serverUrl: defaultServerUrl
 });
 dashboard.connect();

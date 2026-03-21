@@ -3,90 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart City Waste Decision-Support System</title>
+    <title>Smart City Approach to Optimized Waste Collection and Resource Allocation</title>
     <link rel="stylesheet" href="/frontend/css/style.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🌍 Smart City Waste Decision-Support System</h1>
-            <p>Prototype for optimized waste collection and resource allocation</p>
-            <p class="status-line">API Status: <span id="api-status">Checking...</span></p>
+            <h1>Smart City Approach to Optimized Waste Collection and Resource Allocation</h1>
+            <p class="status-line">Select one zone</p>
         </header>
 
         <main>
-
             <section class="card">
-                <h2>Evaluator Controls</h2>
-                <div class="controls-grid">
-                    <div class="control-block">
-                        <h3>Data Source</h3>
-                        <label class="inline-option"><input type="radio" name="data_mode" value="custom" checked> Custom simulation data</label>
-                        <label class="inline-option"><input type="radio" name="data_mode" value="ghmc"> GHMC-style demo data</label>
-                        <div id="custom-inputs" class="inline-inputs">
-                            <div class="form-group">
-                                <label for="num_bins">Number of Bins</label>
-                                <input id="num_bins" type="number" value="50" min="10" max="500">
-                            </div>
-                            <div class="form-group">
-                                <label for="num_vehicles">Number of Vehicles</label>
-                                <input id="num_vehicles" type="number" value="10" min="1" max="100">
-                            </div>
-                            <div class="form-group">
-                                <label for="num_workers">Number of Workers</label>
-                                <input id="num_workers" type="number" value="20" min="1" max="200">
-                            </div>
-                        </div>
-                        <div class="button-row">
-                            <button type="button" onclick="generateData()">Generate Input Data</button>
-                            <button type="button" class="secondary" onclick="loadGHMCRealData()">Load GHMC Demo Data</button>
-                            <button type="button" class="accent" onclick="runFullWorkflow()">Run Full Workflow (One Click)</button>
-                        </div>
-                    </div>
-                    <div class="control-block">
-                        <h3>Step-by-Step Execution</h3>
-                        <p>Use these buttons to demonstrate each phase independently.</p>
-                        <div class="button-row vertical">
-                            <button type="button" onclick="analyzeZones()">Run Zone Analysis</button>
-                            <button type="button" onclick="optimizeRoutes()">Run Route Optimization</button>
-                            <button type="button" onclick="getAnalytics()">Run Performance Evaluation</button>
-                        </div>
-                    </div>
+                <h2>Zone Directory (5 Zones / 18 Circles)</h2>
+                <p id="city-fleet-total" class="status-line"></p>
+                <div id="fleet-breakdown" class="result-panel"></div>
+                <div id="zone-grid" class="zones-grid">
+                    <p>Loading zones...</p>
                 </div>
-                <div id="action-feedback" class="result-panel">System ready. Select data source and start workflow.</div>
-            </section>
-
-            <section class="card">
-                <h2>Live Dashboard</h2>
-                <div class="metrics-grid">
-                    <div class="metric-card"><h3>Total Bins</h3><p id="metric-bins">0</p></div>
-                    <div class="metric-card"><h3>Prioritized Bins</h3><p id="metric-priority-bins">0</p></div>
-                    <div class="metric-card"><h3>Selected Vehicles</h3><p id="metric-selected-vehicles">0</p></div>
-                    <div class="metric-card"><h3>Worker Assignments</h3><p id="metric-assignments">0</p></div>
-                    <div class="metric-card"><h3>Routes</h3><p id="metric-routes">0</p></div>
-                    <div class="metric-card"><h3>Total Distance (km)</h3><p id="metric-distance">0</p></div>
-                    <div class="metric-card"><h3>Fuel (L)</h3><p id="metric-fuel">0</p></div>
-                    <div class="metric-card"><h3>CO₂ (kg)</h3><p id="metric-emissions">0</p></div>
-                </div>
-                <div class="visual-grid">
-                    <div>
-                        <h3>Route Summary View</h3>
-                        <div id="route-summary" class="route-summary-panel">
-                            <p>No routes available. Run optimization to view route details.</p>
-                        </div>
-                    </div>
-                    <div>
-                        <h3>Performance Snapshot</h3>
-                        <div id="performance-summary" class="route-summary-panel">
-                            <p>No metrics available. Run performance evaluation to view summary.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="card">
-                <h2>Execution Log</h2>
-                <div id="execution-log" class="log-panel"></div>
             </section>
         </main>
 
@@ -95,6 +29,6 @@
         </footer>
     </div>
 
-    <script src="/frontend/js/main.js"></script>
+    <script src="/frontend/js/zone_selector.js"></script>
 </body>
 </html>

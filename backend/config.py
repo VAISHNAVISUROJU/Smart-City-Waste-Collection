@@ -18,10 +18,10 @@ class Config:
     NUM_CLUSTERS = 5
     
     # Zone configuration
-    CITY_CENTER_LAT = 40.7128
-    CITY_CENTER_LNG = -74.0060
+    CITY_CENTER_LAT = 17.3850
+    CITY_CENTER_LNG = 78.4867
     ZONE_RADIUS_KM = 5
-    NUM_ZONES = 6
+    NUM_ZONES = 5
     
     # Vehicle constraints
     FUEL_EFFICIENCY_THRESHOLD = 5.0
@@ -30,6 +30,10 @@ class Config:
     # Worker constraints
     MIN_AGE_FOR_HEAVY_WORK = 25
     MAX_AGE_FOR_HEAVY_WORK = 60
+
+    # GHMC public dataset ingestion (prototype policy)
+    GHMC_BINS_DATASET_URL = os.getenv('GHMC_BINS_DATASET_URL', '')
+    GHMC_BINS_CACHE_FILE = os.getenv('GHMC_BINS_CACHE_FILE', 'cache/ghmc_bins_cache.csv')
 
 class DevelopmentConfig(Config):
     """Development configuration"""

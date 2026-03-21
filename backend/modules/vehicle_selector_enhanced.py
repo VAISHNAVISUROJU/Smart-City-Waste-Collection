@@ -89,18 +89,21 @@ class EnhancedVehicleSelector:
     
     def _calculate_suitability_score(self, vehicle, prioritize_low_emission=True):
         """Calculate suitability score with pollution consideration"""
-        fuel_score = (vehicle.get('fuel_efficiency_kml', 0) / 10) * 0.25
-        health_score = (vehicle.get('health_score', 0) / 100) * 0.35
-        pollution_score = (1 - vehicle.get('pollution_level', 150) / 200) * 0.40
-        
+        # Determine weights based on emission priority
         if prioritize_low_emission:
-            # Increase pollution weight
-            pollution_score = (1 - vehicle.get('pollution_level', 150) / 200) * 0.50
-            fuel_score = (vehicle.get('fuel_efficiency_kml', 0) / 10) * 0.25
-            health_score = (vehicle.get('health_score', 0) / 100) * 0.25
-        
+            fuel_weight = 0.25
+            health_weight = 0.25
+            pollution_weight = 0.50
+        else:
+            fuel_weight = 0.25
+            health_weight = 0.35
+            pollution_weight = 0.40
+
+        fuel_score = (vehicle.get('fuel_efficiency_kml', 0) / 10) * fuel_weight
+        health_score = (vehicle.get('health_score', 0) / 100) * health_weight
+        pollution_score = (1 - vehicle.get('pollution_level', 150) / 200) * pollution_weight
+
         score = fuel_score + health_score + pollution_score
-        
         return max(0, score)
     
     def get_pollution_impact_report(self, selected_vehicles):

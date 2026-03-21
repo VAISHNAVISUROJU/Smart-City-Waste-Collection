@@ -61,14 +61,35 @@ class ZoneManager:
         logger.info(f"Assigned {len(bins)} bins to zones")
         return zoned_bins
     
+    def _calculate_distance_km(self, lat1, lng1, lat2, lng2):
+        """Calculate great-circle distance between two points using the Haversine formula."""
+        # Earth radius in kilometers
+        R = 6371.0
+
+        lat1_rad = math.radians(lat1)
+        lng1_rad = math.radians(lng1)
+        lat2_rad = math.radians(lat2)
+        lng2_rad = math.radians(lng2)
+
+        dlat = lat2_rad - lat1_rad
+        dlng = lng2_rad - lng1_rad
+
+        a = math.sin(dlat / 2) ** 2 + math.cos(lat1_rad) * math.cos(lat2_rad) * math.sin(dlng / 2) ** 2
+        c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+        return R * c
+    
     def _find_closest_zone(self, lat, lng, zones):
         """Find closest zone to a location"""
         min_distance = float('inf')
         closest_zone = zones[0]
         
         for zone in zones:
-            distance = math.sqrt(
-                (lat - zone['center_lat'])**2 + (lng - zone['center_lng'])**2
+            distance = self._calculate_distance_km(
+                lat,
+                lng,
+                zone['center_lat'],
+                zone['center_lng']
             )
             if distance < min_distance:
                 min_distance = distance

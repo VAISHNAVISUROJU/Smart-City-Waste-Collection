@@ -49,7 +49,7 @@ class PollutionDashboard {
             data: {
                 labels: ['Compliant', 'Non-Compliant'],
                 datasets: [{
-                    data: [score.compliant_vehicles, score.non_compliant_vehicles],
+                    data: [report.compliant_vehicles, report.non_compliant_vehicles],
                     backgroundColor: ['#27ae60', '#e74c3c']
                 }]
             }
@@ -63,7 +63,7 @@ class PollutionDashboard {
                 labels: ['Excellent\n(0-75)', 'Good\n(75-100)', 'Moderate\n(100-125)', 'Poor\n(125-150)', 'Critical\n(150+)'],
                 datasets: [{
                     label: 'Number of Vehicles',
-                    data: [10, 20, 15, 8, 2],
+                    data: report.pollution_distribution || [0, 0, 0, 0, 0],
                     backgroundColor: ['#27ae60', '#f1c40f', '#f39c12', '#e74c3c', '#c0392b']
                 }]
             }
